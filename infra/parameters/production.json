@@ -1,0 +1,13 @@
+{
+  "Parameters": {
+    "Environment": "production",
+    "LambdaMemorySize": "3008",
+    "S3BucketName": "umm-digital-template"
+  },
+  "Tags": {
+    "Environment": "production",
+    "Project": "UMM-Platform",
+    "CostCenter": "Engineering",
+    "ManagedBy": "CloudFormation"
+  }
+}

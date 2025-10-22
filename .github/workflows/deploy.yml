@@ -1,0 +1,56 @@
+name: Deploy UMM Platform
+
+on:
+  push:
+    branches:
+      - main
+      - staging
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup SAM
+        uses: aws-actions/setup-sam@v2
+      
+      - name: Validate SAM Template
+        run: |
+          cd infrastructure
+          sam validate --lint
+
+  deploy:
+    needs: validate
+    runs-on: ubuntu-latest
+    if: github.event_name == 'push'
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Setup SAM
+        uses: aws-actions/setup-sam@v2
+      
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v2
+        with:
+          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws-region: us-east-1
+      
+      - name: SAM Build
+        run: |
+          cd infrastructure
+          sam build
+      
+      - name: Deploy to Environment
+        run: |
+          cd infrastructure
+          if [[ "${{ github.ref }}" == "refs/heads/main" ]]; then
+            sam deploy --config-env production --no-confirm-changeset
+          else
+            sam deploy --config-env staging --no-confirm-changeset
+          fi

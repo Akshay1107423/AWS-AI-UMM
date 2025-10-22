@@ -1,0 +1,44 @@
+# SAM build artifacts
+.aws-sam/
+samconfig.toml.bak
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Ruby
+*.gem
+*.rbc
+/coverage/
+/tmp/
+
+# Environment variables
+.env
+.env.*
+*.env
+
+# AWS credentials
+.aws/
+credentials
+*.pem
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Logs
+*.log
+logs/
+
+# Dependencies
+node_modules/
+vendor/
+
+# Secrets (never commit!)
+secrets.json
+config/secrets.yml

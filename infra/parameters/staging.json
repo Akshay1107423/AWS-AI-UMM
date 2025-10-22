@@ -1,0 +1,13 @@
+{
+  "Parameters": {
+    "Environment": "staging",
+    "LambdaMemorySize": "1024",
+    "S3BucketName": "umm-digital-template"
+  },
+  "Tags": {
+    "Environment": "staging",
+    "Project": "UMM-Platform",
+    "CostCenter": "Engineering",
+    "ManagedBy": "CloudFormation"
+  }
+}
